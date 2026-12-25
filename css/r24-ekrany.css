@@ -1,0 +1,35 @@
+/* r24: ekrany Start, Utwory, Ustawienia */
+
+/* ── Start: gryf w nagłówku w stylu sceny – siodełko i nazwy dźwięków na kropkach ── */
+.hd-fb .hd-nut { stroke: var(--string); stroke-width: 5; }
+.hd-fb g.hd-dot text { stroke: none; font: 700 11.5px var(--font); text-anchor: middle; fill: var(--scale-fg); }
+.hd-fb g.hd-dot.tone text, .hd-fb g.hd-dot.land text { fill: #08202c; }
+.hd-fb .hd-num { font: 600 15.5px var(--font); fill: var(--fg2); text-anchor: middle; }
+/* wąski telefon: gryf zbyt mały na czytelne litery – same kropki jak dotąd */
+@media (max-width: 520px) { .hd-fb g.hd-dot text { display: none; } }
+
+/* ── Utwory: filtr tonacji i sortowanie w jednej linii z kategoriami ── */
+.lib-bar { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.lib-bar > .chips { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.lib-order { display: flex; gap: 8px; flex: none; }
+.library .lib-order select { height: 32px; min-height: 32px; font-size: 14px; padding: 0 30px 0 12px; background-position: right 10px center; border-radius: 16px; width: auto; }
+@media (max-width: 600px) {
+  .lib-bar { flex-wrap: wrap; gap: 6px; }
+  .lib-bar > .chips { flex-basis: 100%; }
+  .lib-order { flex-basis: 100%; }
+  .library .lib-order select { flex: 1 1 0; min-width: 0; height: 36px; min-height: 36px; }
+}
+
+.hd-fb.hd-demo g.hd-dot text { font-size: 12.5px; }
+
+/* „Graj dalej”: jedna lupa – zwykłe pole wyszukiwania, bez drugiej ramki i ikony */
+.hero4 .h4-q { padding: 0; border: 0; background: none; }
+.hero4 .h4-q > svg { display: none; }
+.hero4 .h4-q input[type=search] { height: 48px; min-height: 48px; padding: 0 12px 0 40px; font-size: 16px; }
+
+/* ── Ustawienia na monitorze (dwie kolumny działów): szersze pole – pełne nazwy opcji, mniej pustki w wierszu ── */
+@media (min-width: 1500px) {
+  .settings .set-row { grid-template-columns: minmax(0, 1fr) minmax(200px, 400px); column-gap: 28px; }
+  .settings .set-row > div:last-child { justify-self: stretch; justify-content: flex-start; }
+  .settings .set-row > div:last-child select { width: 100%; }
+}

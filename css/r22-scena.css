@@ -1,0 +1,65 @@
+/* r22: poprawki – scena */
+
+/* 1. Etykiety w pasku podpowiedzi i nagłówek formy: zwykłe litery zamiast WERSALIKÓW */
+.stage .st-coach i { text-transform: none; letter-spacing: 0; font-size: .87em; }
+.stage .st-form-h { text-transform: none; letter-spacing: 0; font-size: 14px; }
+
+/* klamra „prawa ręka” nad klawiaturą: zwykłe litery */
+.stage .pk-brace-lbl { text-transform: none; letter-spacing: .01em; font-size: 9px; }
+
+/* 2. Tablet (od 601 px): legendy pod gryfem/klawiaturą i drobne dopiski czytelne – min. 14 px */
+@media (min-width: 601px) {
+  .stage .rz-legend, .stage .pk-mini-legend { font-size: 14px; }
+  .stage .st-coach { font-size: 15px; }
+  .stage .st-coach small { font-size: 13px; }
+  .stage .st-form-h { font-size: 15px; }
+  .stage .pk-hand .pk-hl, .stage .pk-hand .pk-hl small { font-size: 13.5px; }
+}
+
+/* 3. iPad mini pionowo i podobne: przełączniki z krótkimi napisami (Gitara, Pianino, Podkład, Forma) */
+@media (min-width: 680px) and (max-width: 760px) and (min-height: 700px) {
+  .stage #st-inst .lbl-l, .stage .st-tools .lbl { display: inline; }
+  .stage .st-switch .seg button, .stage .st-switch .btn { padding-left: 9px; padding-right: 9px; }
+  .stage #st-inst button, .stage .st-tools .btn { gap: 5px; }
+}
+
+/* 4. Duży monitor: typografia sceny rośnie razem z ekranem (nagłówek i taśma rosną już w rubryka.css) */
+@media (min-width: 1600px) {
+  .stage .rz-legend, .stage .pk-mini-legend { font-size: 16px; }
+  .stage .st-coach { font-size: 17px; padding: 10px 16px; gap: 8px 22px; }
+  .stage .st-coach small { font-size: 14px; }
+  .stage .st-form-h { font-size: 17px; margin-top: 14px; }
+  .stage .st-hints { font-size: 16px; }
+  .stage .st-sections { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .stage .scard { padding: 12px 14px; gap: 8px; }
+  .stage .scard .sname { font-size: 19px; }
+  .stage .scard .snum { width: 26px; height: 26px; font-size: 14px; }
+  .stage .scard .scue { font-size: 14px; }
+  .stage .scard .sc { font-size: calc(22px * var(--font-scale)); }
+}
+@media (min-width: 2200px) {
+  .stage .st-coach { font-size: 22px; padding: 12px 20px; gap: 10px 28px; }
+  .stage .st-coach small { font-size: 18px; }
+  .stage .st-form-h { font-size: 22px; margin-top: 18px; }
+  .stage .st-hints { font-size: 20px; }
+  .stage .st-sections { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 12px; }
+  .stage .scard { padding: 14px 18px; gap: 10px; }
+  .stage .scard .sname { font-size: 24px; }
+  .stage .scard .snum { width: 32px; height: 32px; font-size: 18px; }
+  .stage .scard .scue { font-size: 17px; }
+  .stage .scard .sc { font-size: calc(29px * var(--font-scale)); }
+  .stage .sbar { padding: 0 9px; }
+}
+
+/* telefon: dopisek przy „ląduj” nie mniejszy niż 11 px */
+@media (max-width: 600px) { .stage .st-coach small { font-size: 11.5px; } }
+
+/* Chwyt akordu na gryfie sceny: dźwięki chwytu pełne, pozostałe dźwięki akordu w pozycji tylko obwódką */
+.fretboard .fb-dot.loose circle { fill: var(--wood, #2b2219) !important; stroke: var(--tone); stroke-width: 2.5; }
+.fretboard .fb-dot.root.loose circle { stroke: var(--root); }
+.fretboard .fb-dot.loose text { fill: var(--fg) !important; }
+.fretboard .fb-mute { fill: var(--fg2); font-size: 22px; font-weight: 600; text-anchor: middle; }
+.lg.tone-ring { background: transparent; border: 2.5px solid #3f7f9c; box-sizing: border-box; }
+/* nuta do lądowania spoza chwytu: obwódka z czerwonym pierścieniem – nie wygląda jak palec chwytu */
+.fretboard .fb-dot.loose.target circle { fill: var(--wood, #2b2219) !important; stroke: var(--target, #ff6b5c); stroke-width: 4; }
+.fretboard .fb-dot.loose.target text { fill: var(--fg) !important; }

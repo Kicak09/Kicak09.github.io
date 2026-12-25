@@ -1,0 +1,25 @@
+/* r25: edytor i lekcja – wąski tablet, puste struny chwytu, podgląd chwytu pianina, zwarta tabulatura pracowni */
+
+/* wąski tablet w pionie: dolny pasek w dwóch wierszach (długość, pauza, cofnij | chwyt, wzory, dokończ) */
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 800px) {
+  .parts.ed.simple .ed-simple { display: flex; flex-wrap: wrap; row-gap: 6px; column-gap: 0; }
+  .parts.ed.simple .ed-simple::after { content: ''; order: 1; flex-basis: 100%; height: 0; }
+  .parts.ed.simple .ed-simple .ed-dur { display: flex; flex: 2 1 0; min-width: 0; margin-right: 10px; }
+  .parts.ed.simple .ed-simple .ed-dur button { flex: 1 1 0; min-width: 0; }
+  .parts.ed.simple .ed-simple .ed-dur .ed-val { flex: 0 0 30px; display: grid; place-items: center; }
+  .parts.ed.simple .ed-simple > button { flex: 1 1 0; min-width: 0; padding: 0 10px; }
+  .parts.ed.simple .ed-simple > button:nth-of-type(n+3) { order: 2; }
+  .parts.ed.simple .ed-simple .ls-hl { outline-offset: -3px; }
+}
+
+/* gryf: pusta struna chwytu przy lewej krawędzi – pełna kropka z nazwą */
+.ed-neck-svg .cr-dot.ed-opn .b { stroke: color-mix(in srgb, var(--fg) 35%, transparent); stroke-width: 1.5; }
+
+/* podgląd chwytu sekcji w pustej partii pianina */
+.pb-ghost rect { fill: none; stroke-width: 1.5; stroke-dasharray: 5 4; pointer-events: none; }
+.pb-ghost.r rect { stroke: color-mix(in srgb, var(--tone) 70%, transparent); fill: color-mix(in srgb, var(--tone) 8%, transparent); }
+.pb-ghost.l rect { stroke: color-mix(in srgb, var(--root) 70%, transparent); fill: color-mix(in srgb, var(--root) 8%, transparent); }
+.pb-ghost text { font: 600 13px var(--font); fill: var(--fg2); pointer-events: none; }
+.pb-ghost.r text { fill: color-mix(in srgb, var(--tone) 75%, var(--fg)); }
+.pb-ghost.l text { fill: color-mix(in srgb, var(--root) 75%, var(--fg)); }
+.pb-ghost-h { fill: var(--fg2); font-weight: 600; }

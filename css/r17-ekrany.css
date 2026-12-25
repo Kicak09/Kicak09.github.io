@@ -1,0 +1,79 @@
+/* r17: poprawki – ekrany */
+
+/* ── Nauka ── */
+/* ścieżki tworzenia: lista w kolumnie ścieżki (bez minimalnych 300 px, przez które kolumny wchodziły na siebie) */
+.ls-paths { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.ls-path .lesson-list { grid-template-columns: minmax(0, 1fr) !important; }
+/* tablet pionowo i mniejsze okna: ścieżki jedna pod drugą, lekcje w dwóch kolumnach – bez pustej trzeciej */
+@media (max-width: 900px) {
+  .ls-paths { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .ls-path .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 24px !important; }
+}
+@media (max-width: 599px) {
+  .ls-path .lesson-list { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* „Zacznij tutaj”: tylko krawędź, bez tła */
+.lesson-item.next { background: transparent; }
+
+/* ── Ustawienia ── */
+/* kontrolki sięgają prawej krawędzi karty */
+.settings .set-row { max-width: none; }
+@media (min-width: 701px) {
+  .settings .set-row { grid-template-columns: minmax(0, 1fr) minmax(260px, 42%); }
+  .settings .set-row > div:last-child select { width: 100%; max-width: none; }
+}
+/* kafelki układów: równa siatka (5 w rzędzie na tablecie, 2 + „Auto” na całą szerokość na telefonie) */
+.settings .lay-presets { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+@media (max-width: 599px) {
+  .settings .lay-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .settings .lay-presets > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+/* zakładki działów na telefonie: 2 równe rzędy po 4 */
+@media (max-width: 700px) {
+  .settings .set-anchors { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .settings .set-anchors button { padding-inline: 4px; min-width: 0; }
+}
+
+/* ── Start ── */
+/* obie kolumny kończą się na tej samej wysokości: ostatni panel w krótszej kolumnie dociąga do dołu */
+/* iPad Pro poziomo: treść większa zamiast pustego dołu */
+@media (min-width: 1300px) and (min-height: 1000px) and (max-width: 2199px) { .home.dash { zoom: 1.2; } }
+
+/* ── Pracownia: lista propozycji ── */
+/* opis tuż pod nagłówkiem, przyciski obok (tablet) albo pod spodem (telefon) */
+.parts .pt-props-h { align-items: flex-start; }
+.pt-props-t { flex: 1 1 260px; min-width: 0; }
+.pt-props-t p { margin: 4px 0 0; }
+.parts .pt-props-h .pt-props-b { margin-top: 2px; }
+/* tablet i komputer: tabulatura na całą szerokość karty, nazwa i przyciski nad nią */
+@media (min-width: 700px) {
+  .pt-props > .pt-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "h acts" "tab tab"; row-gap: 12px; }
+  .pt-props > .pt-card > .btn-row { flex-direction: row; }
+  .pt-props > .pt-card > .btn-row .btn { width: auto; min-width: 120px; }
+}
+/* telefon: gęsta partia przewija się w bok; wygaszona prawa krawędź, gdy jest coś dalej */
+.pt-props .pt-tab.small { padding-right: 6px; }
+.pt-props .pt-tab.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent) !important; mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent) !important; }
+/* pianino: przełącznik na pełną szerokość */
+.parts .pt-bar > #pt-g:only-child { display: flex; flex: 1 1 100%; }
+.parts .pt-bar > #pt-g:only-child button { flex: 1; }
+/* podgląd pianina: oznaczenie rąk P/L, wysokość rośnie z ekranem */
+.pr-wrap { position: relative; padding-left: 20px; }
+.pr-hand { position: absolute; left: 0; transform: translateY(-50%); font: 700 12px/1 var(--font); }
+.pr-hand.r { color: var(--tone); }
+.pr-hand.l { color: var(--root); }
+.pr-wrap .pr-mini { display: block; width: 100% !important; min-width: 0 !important; height: clamp(96px, 14vh, 240px) !important; min-height: 0; }
+.pt-cur .pr-wrap .pr-mini { height: clamp(96px, 16vh, 260px) !important; }
+
+/* ── Monitor 2560: górny pasek w tej samej skali co treść ── */
+@media (min-width: 2200px) { .topbar { zoom: 1.4; } }
+/* gęsta partia na każdym ekranie przewija się w bok (cyfry zostają 12 px) */
+.pt-props .pt-tab.small { overflow-x: auto !important; scrollbar-width: none; }
+
+/* r18: „Na czym grasz?” na całą szerokość pod kolumnami – kolumny Startu bliżej siebie wysokością, bez pustych kart */
+.dash-wide { margin-top: 16px; }
+.dash-wide .seg.big { max-width: 640px; }
+.dash-grid { align-items: stretch; }
+.dash-main > .panel:last-child, .dash-side > .panel:last-child { flex: 1 1 auto; }
+/* r19: tytuły utworów na liście w dwóch liniach zamiast ucięcia wielokropkiem */
+.song-list .si-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; line-height: 1.25; }

@@ -1,0 +1,33 @@
+/* r26 – Pracownia, edytor gitary, lekcje */
+
+/* Pracownia na dużych ekranach: węższa kolumna zamiast cienkich linii przez cały monitor */
+@media (min-width: 1500px) {
+  .parts:not(.ed) { width: 100%; max-width: 1360px; margin-inline: auto; }
+}
+
+/* rolka pianina (HTML): grube belki, nazwy dźwięków, gdzie się mieszczą */
+.pr-wrap.prm-wrap { padding-left: 24px; }
+.prm { position: relative; width: 100%; }
+.prm-bar { position: absolute; top: 0; bottom: 0; width: 1.5px; margin-left: -0.75px; background: color-mix(in srgb, var(--fg2) 75%, transparent); pointer-events: none; }
+.prm .pr-n { position: absolute; box-sizing: border-box; min-width: 3px; margin-left: 1px; padding: 0 4px; border-radius: 4px;
+  display: flex; align-items: center; overflow: hidden; white-space: nowrap; font: 600 12px/1 var(--font); color: var(--scale-fg); }
+.prm .pr-n { padding: 0 3px; }
+.prm .pr-n.r { background: var(--tone); }
+.prm .pr-n.l { background: var(--root); }
+.prm .pr-n.now { background: var(--fg); color: var(--bg); }
+.parts:not(.ed) .prm-wrap .pr-hand { font: 700 13px/1 var(--font); }
+.pr-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 0; font-size: 13px; color: var(--fg2); }
+.pr-legend b { font-weight: 700; margin-right: 2px; }
+.pr-legend b.r { color: var(--tone); }
+.pr-legend b.l { color: var(--root); }
+
+/* tabulatura w Pracowni: wyraźniejsze nazwy strun */
+@media (min-width: 700px) { .parts:not(.ed) .pt-tab .tab .tb-sn { font-size: 15px; font-weight: 700; } }
+
+/* gryf edytora: nazwy strun drobne i szare, puste struny w ciemnym pasie (jak na scenie) z „0” pod spodem */
+svg.ed-neck-svg text.ed-sn { font-size: 13px; font-weight: 500; fill: var(--fg2); }
+svg.ed-neck-svg .ed-ozone { fill: color-mix(in srgb, var(--bg) 72%, transparent); stroke: color-mix(in srgb, var(--fg2) 35%, transparent); stroke-width: 1; }
+svg.ed-neck-svg text.ed-f0 { fill: var(--fg2); }
+/* przerwa w osi progów (np. 0 … 2): pominięte progi są widoczne, a nie udają sąsiedztwa */
+.ed-fgap { fill: var(--fg2); font-weight: 700; }
+.ed-break { stroke: var(--fg2); stroke-width: 2; fill: none; }

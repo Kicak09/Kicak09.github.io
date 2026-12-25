@@ -1,0 +1,36 @@
+/* r22: edytory partii i lekcje tworzenia */
+
+/* ── górny pasek aplikacji: na tablecie i komputerze w edytorze i lekcji zawsze schowany
+      (wcześniej zależało od wysokości ekranu); wyjście zawsze pod strzałką w nagłówku ── */
+@media (min-width: 700px) {
+  body:has(.parts.ed) .topbar { display: none; }
+  .parts.ed .pt-head #ed-back { min-width: 44px; min-height: 44px; background: var(--s2, var(--bg3)); border-color: transparent; }
+  .parts.ed .pt-head #ed-back:hover { background: var(--s3, var(--bg3)); }
+}
+
+/* ── lekcja: „Dalej” to główna akcja kroku – w kolorze akcentu ── */
+.ls-bar .ls-act .btn[data-lz="next"] { background: var(--rubric, var(--accent)); border-color: var(--rubric, var(--accent)); color: var(--rubric-fg, var(--accent-fg)); font-weight: 600; }
+.ls-bar .ls-act .btn[data-lz="next"]:hover { background: var(--rubric, var(--accent)); filter: brightness(1.06); }
+
+/* ── pianino: oznaczenia oktaw czytelne od tabletu ── */
+@media (min-width: 700px) {
+  .pk-ed .pk-oct { font-size: 14px; font-weight: 600; }
+}
+
+/* ── duży ekran: większe opisy gryfu, osi czasu i klawiatur ── */
+@media (min-width: 1200px) and (min-height: 860px) {
+  .ed-neck-svg .ed-fn, .ed-neck-svg .ed-sn { font-size: 17px; }
+  .pe-tl .ed-ch { font-size: 16px; }
+  .pe-tl .ed-bno { font-size: 15px; }
+  .pe-tl .pr-oct { font-size: 13px; }
+  .pk-ed .pk-oct { font-size: 15px; }
+}
+@media (min-width: 1000px) {
+  .pe-tl .pb-empty { font-size: 15px; }
+}
+/* duży ekran: wyższy dolny pasek przycisków */
+@media (min-width: 1200px) and (min-height: 1000px) {
+  .parts.ed .ed-simple button { height: 50px; font-size: 15px; }
+}
+/* nazwy strun w tabulaturze: wyraźniejsze */
+.tb-sn { font-size: 14px; font-weight: 700; fill: color-mix(in srgb, var(--fg) 80%, var(--fg2)); }

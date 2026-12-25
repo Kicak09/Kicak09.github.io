@@ -1,0 +1,61 @@
+/* r26 – Start, Utwory, Ustawienia */
+
+/* ───── Ustawienia na szerokim ekranie: dwie kolumny o równej wysokości (podział liczy balanceSettings w app.js) ───── */
+@media (min-width: 1500px) {
+  .settings:has(> .set-cols) { columns: auto; }
+  .settings > .set-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .set-col { min-width: 0; }
+}
+
+/* ───── Start: wskazówka, że niżej są kolejne karty (znika po przewinięciu) ───── */
+.scroll-hint { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: 64px; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; box-sizing: border-box;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 92%, transparent));
+  color: var(--fg2); opacity: 0; transition: opacity .25s; }
+.scroll-hint.on { opacity: 1; }
+.scroll-hint svg { display: block; width: 26px; height: 26px; padding: 4px; border-radius: 50%; box-sizing: border-box;
+  background: var(--s2, rgb(255 255 255 / .08)); box-shadow: 0 1px 4px rgb(0 0 0 / .35); animation: sh-bob 1.8s ease-in-out 2; }
+@keyframes sh-bob { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } .scroll-hint { transition: none; } }
+@media print { .scroll-hint { display: none; } }
+
+/* ───── Utwory, sortowanie A–Z: pasek liter nad listą ───── */
+.az-jump { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.az-jump[hidden] { display: none; }
+.az-jump a { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; box-sizing: border-box;
+  border-radius: var(--r-md, 8px); background: var(--s1); color: var(--fg); font-size: 15px; font-weight: 600; text-decoration: none; }
+.az-jump a:hover { background: var(--s2); }
+.az-jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.song-list > .song-row.az-first { scroll-margin-top: 84px; }
+.song-row.az-hit > .song-item { animation: az-hit 1.4s ease-out; }
+@keyframes az-hit { 0%, 35% { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+/* telefon: jedna linia przewijana w bok */
+@media (max-width: 700px) {
+  .az-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -2px; padding: 2px; }
+  .az-jump::-webkit-scrollbar { display: none; }
+  .az-jump a { flex: none; min-width: 36px; height: 36px; }
+  .az-jump.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .az-jump.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 40px), transparent); }
+  .az-jump.more-l:not(.more-r) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 30px); mask-image: linear-gradient(90deg, transparent, #000 30px); }
+}
+
+/* ───── Ustawienia od tabletu: pola wyboru i przełączniki normalnej wielkości ───── */
+@media (min-width: 700px) {
+  .settings select { min-height: 44px; height: 44px; }
+  .settings .check input[type=checkbox] { width: 46px; height: 26px; border-radius: 13px; }
+  .settings .check input[type=checkbox]::after { top: 2px; left: 2px; width: 20px; height: 20px; }
+  .settings .check input[type=checkbox]:checked::after { transform: translateX(20px); }
+  .settings .check { gap: 10px; }
+}
+
+/* ───── Mikrotypografia: etykiety pomocnicze na tabletach i komputerach jednym rozmiarem – 14 px ───── */
+@media (min-width: 700px) {
+  .home :is(.hd-legend, .dl-t small, .learn-card small, .dash-foot),
+  .library :is(.si-sub, .si-bpm, .lib-title .muted),
+  .settings :is(.set-row small, .lay-screen, .lay-preset small, .muted.small, .smp-list li, .pedal-help li) { font-size: 14px; }
+}
+@media (min-width: 700px) and (max-width: 1299px) { .home :is(.hero2, .hero4) .eyebrow { font-size: 14px; } }
+
+/* Ustawienia: suwak głośności na całą szerokość pola, „Posłuchaj” z opisem w osobnym, przewiewnym wierszu */
+.settings input[type="range"][data-set="practice.volume"] { width: 100%; min-width: 180px; }
+.settings .btn-row:has(#snd-test) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 6px; }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Improvizator</title>
+  <meta name="description" content="Akordy, transpozycja i improwizacja na gitarze i pianinie – śpiewnik uwielbienia.">
+  <meta name="theme-color" content="#0e0d0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Improvizator">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/rubryka.css">
+  <link rel="stylesheet" href="css/r17-scena.css">
+  <link rel="stylesheet" href="css/r17-edytor.css">
+  <link rel="stylesheet" href="css/r17-ekrany.css">
+  <link rel="stylesheet" href="css/r22-scena.css">
+  <link rel="stylesheet" href="css/r22-edytor.css">
+  <link rel="stylesheet" href="css/r22-ekrany.css">
+  <link rel="stylesheet" href="css/r24-scena.css">
+  <link rel="stylesheet" href="css/r24-edytor.css">
+  <link rel="stylesheet" href="css/r24-ekrany.css">
+  <link rel="stylesheet" href="css/r25-scena.css">
+  <link rel="stylesheet" href="css/r25-edytor.css">
+  <link rel="stylesheet" href="css/r25-ekrany.css">
+  <link rel="stylesheet" href="css/r26-scena.css">
+  <link rel="stylesheet" href="css/r26-edytor.css">
+  <link rel="stylesheet" href="css/r26-ekrany.css">
+  <link rel="stylesheet" href="css/r27-nagranie.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Improvizator – start"><span class="bm" aria-hidden="true">I</span><span class="bw">Improvizator</span></a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">Start</a>
+      <a href="#/songs" data-nav="library">Utwory</a>
+      <a href="#/learn" data-nav="learn">Nauka</a>
+      <a href="#/settings" data-nav="settings">Ustawienia</a>
+    </nav>
+    <div id="win-ctrl-top"></div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Improvizator wymaga JavaScriptu.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

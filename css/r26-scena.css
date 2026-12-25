@@ -1,0 +1,11 @@
+/* r26 – scena */
+
+/* gryf: dźwięki poza pozycją – ta sama kropka skali, przygaszona, z literą (w pozycji: pełna, jasna kropka) */
+svg.fretboard .fb-dot.out circle { fill: var(--wood) !important; fill: color-mix(in srgb, var(--scale) 34%, var(--wood)) !important; stroke: var(--scale) !important; stroke-opacity: .7; stroke-width: 1.5 !important; stroke-dasharray: none !important; }
+svg.fretboard .fb-dot.out text { display: inline; fill: var(--fg) !important; fill-opacity: .82; }
+.lg.out { background: color-mix(in srgb, var(--scale) 34%, var(--wood)); border: 1.5px solid color-mix(in srgb, var(--scale) 80%, transparent); box-sizing: border-box; }
+
+/* legenda w trakcie gry: kilka kluczowych znaczków + „Więcej” */
+.rz-legend .rz-legmore { font: inherit; font-weight: 600; color: var(--fg); background: transparent; border: 1px solid var(--line, rgb(255 255 255 / .18)); border-radius: 999px;
+  padding: 2px 14px; min-height: 34px; cursor: pointer; flex: none; justify-self: start; white-space: nowrap; }
+.rz-legend .rz-legmore:hover { background: rgb(255 255 255 / .06); }

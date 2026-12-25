@@ -1,0 +1,19 @@
+/* r24: edytor i lekcja gitary – chwyt akordu jak na scenie; pracownia – wyraźniejsze paski nut */
+
+/* gryf edytora: dźwięki chwytu pełne, inne dźwięki akordu tylko obwódką (dalej do dotknięcia) */
+.ed-neck-svg .cr-dot.loose:not(.chosen) .b { fill: color-mix(in srgb, var(--tone) 10%, var(--bg)); stroke: var(--tone); stroke-width: 2.5; }
+.ed-neck-svg .cr-dot.root.loose:not(.chosen) .b { fill: color-mix(in srgb, var(--root) 10%, var(--bg)); stroke: var(--root); }
+.ed-neck-svg .cr-dot.loose:not(.chosen) text { fill: var(--fg); }
+.ed-neck-svg .ed-mute { font: 600 17px var(--font); fill: var(--fg2); text-anchor: middle; pointer-events: none; }
+.cr-legend i.loose { background: none; border: 2px solid var(--tone); box-sizing: border-box; }
+
+/* pracownia: paski długości nut w tabulaturze – wyraźne na szarym tle */
+.tab .tb-n .tb-len { fill: color-mix(in srgb, var(--tone) 50%, var(--bg2)); stroke: var(--tone); stroke-width: 1; stroke-opacity: .7; }
+.tab .tb-n .tb-box { stroke-width: 2; }
+.ed-neck-svg .ed-open { fill: none; stroke: var(--fg2); stroke-width: 2; pointer-events: none; }
+
+/* edytor i lekcja na dużym ekranie: ta sama szerokość co inne ekrany (bez pustych pasów po bokach) */
+@media (min-width: 1500px) {
+  main:has(> .parts.ed) { max-width: none; padding-inline: var(--page-gutter); }
+  main > .parts.ed { max-width: min(var(--page-max), 100%); margin-inline: auto; }
+}

@@ -1,0 +1,37 @@
+/* r25: poprawki – scena */
+
+/* 1. „Cała forma utworu”: przycisk zwijania tylko na tablecie w pionie; gdzie indziej zwykły nagłówek */
+.stage .st-form-h .st-form-tg { display: none; }
+@media (min-width: 700px) and (orientation: portrait) {
+  .stage:not(.ov-mode) > .st-form-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .stage:not(.ov-mode) .st-form-h .st-form-tg { display: inline-flex; min-height: 40px; padding: 0 16px; font-size: 15px; }
+  .stage.form-shut:not(.ov-mode) > .st-sections { display: none !important; }
+  /* zwinięta forma także w trakcie gry: sam nagłówek z przyciskiem */
+  .stage.following.form-shut:not(.ov-mode):not(.no-form) > .st-form-h { display: flex; }
+}
+.stage .st-form-h .st-form-tg { font-family: var(--font); font-weight: 600; }
+
+/* 4. Pianino: kropki skali i „reszta skali” wyraźne na jasnych klawiszach (z 3 m) */
+.stage .piano .fb-dot.scale:not(.bk):not(.out) circle { fill: #4f483d; stroke: #12110f; stroke-width: 1.5; }
+.stage .piano .fb-dot.scale2:not(.bk):not(.out) circle { r: 7px; fill: #4f483d !important; stroke: #12110f !important; stroke-width: 1 !important; }
+.stage .piano .fb-dot.scale2.bk:not(.out) circle { r: 5.5px; fill: #b3a994 !important; }
+
+/* 1b. Pianino: podpisy na czarnych klawiszach większe (bliżej białych) */
+.stage .piano .fb-dot.bk text, .stage .pk-hands.rows .piano .fb-dot.bk text { font-size: 11.8px; letter-spacing: -0.05em; }
+.stage .piano .fb-dot.bk:not(.target) circle { transform: scale(1.12); transform-box: fill-box; transform-origin: center; }
+
+/* 1c. Tablet w pionie: taśma akordów większa – nazwy czytelne z daleka */
+@media (min-width: 700px) and (orientation: portrait) {
+  .stage .rz-strip.names .rz-ch b { font-size: 36px; }
+  .stage .rz-strip.names .rz-ch small { font-size: 18px; }
+  .stage .rz-strip.names .rz-ch { padding: 8px 10px; }
+}
+
+/* 2. Pasek sekcji: sekcja, która nie mieści się w całości, jest wyraźnie wygaszona (od swojego początku) */
+.stage .st-tabs.more-r:not(.grid) { -webkit-mask-image: linear-gradient(90deg, #000 var(--tab-fx, calc(100% - 96px)), rgb(0 0 0 / .3) calc(var(--tab-fx, calc(100% - 96px)) + 14px), transparent calc(100% - 4px)); mask-image: linear-gradient(90deg, #000 var(--tab-fx, calc(100% - 96px)), rgb(0 0 0 / .3) calc(var(--tab-fx, calc(100% - 96px)) + 14px), transparent calc(100% - 4px)); }
+.stage .st-tabs.more-l.more-r:not(.grid) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 var(--tab-fx, calc(100% - 96px)), rgb(0 0 0 / .3) calc(var(--tab-fx, calc(100% - 96px)) + 14px), transparent calc(100% - 4px)); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 var(--tab-fx, calc(100% - 96px)), rgb(0 0 0 / .3) calc(var(--tab-fx, calc(100% - 96px)) + 14px), transparent calc(100% - 4px)); }
+
+/* 3. Legenda pod gryfem/klawiaturą (tablet, komputer): większy druk, luźniej */
+@media (min-width: 1000px) {
+  .stage .rz-legend { font-size: 15px; gap: 6px 22px; }
+}

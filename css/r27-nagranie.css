@@ -1,0 +1,169 @@
+/* r27 — ekran „Utwór z nagrania”: krótkie etykiety, nic na siebie nie nachodzi, telefon w jednej kolumnie */
+.audio-view { max-width: 1240px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
+.audio-view .card { margin: 0; }
+.au-prog[hidden], .au-tr-msg[hidden], .au-err[hidden] { display: none !important; }
+.au-upload { border-style: dashed; }
+.au-opts { gap: 12px 24px; }
+.au-opt label { font-size: 13px; }
+.au-pick .btn.big { min-height: 48px; }
+.au-stat small { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.au-stat strong { font-size: 22px; line-height: 1.15; }
+.au-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.au-cboxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.au-cbox { min-width: 0; min-height: 44px; }
+.au-cbox b { font: 600 16px/1.1 var(--font, inherit); }
+.au-cbox svg { width: 100%; max-width: 110px; }
+.au-cbox.piano svg { max-width: 160px; }
+.au-cboxes:has(.piano) { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.au-tr-bar select, .au-tr-bar .btn { min-height: 40px; }
+.au-lyr-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.au-lyr-sh code, .au-sec-bars { font-family: inherit; font-weight: 600; letter-spacing: .02em; }
+.au-lyr-sh code { white-space: normal; overflow-wrap: anywhere; text-align: right; }
+.au-lyr-ta, .au-lyr-ta::placeholder { font-family: var(--font) !important; font-size: 15px; line-height: 1.5; }
+.au-tr-bar select { padding-right: 30px; text-overflow: ellipsis; }
+.au-tab-head { align-items: flex-start; }
+.au-sec-pills { max-width: 100%; }
+.au-tab-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.au-form input, .au-form select { min-height: 44px; font-size: 16px; }
+.au-save .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.au-player { height: 44px; }
+
+@media (max-width: 600px) {
+  .audio-view { gap: 10px; }
+  .au-opt, .au-opt .seg { width: 100%; }
+  .au-opt .seg { display: flex; }
+  .au-opt .seg button { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+  .au-pick .btn.big { width: 100%; justify-content: center; }
+  .au-stats { grid-template-columns: 1fr 1fr; }
+  .au-stat:first-child { grid-column: 1 / -1; }
+  .au-stat strong { font-size: 19px; }
+  .au-cboxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .au-cboxes:has(.piano) { grid-template-columns: 1fr; }
+  .au-card-h { flex-direction: column; align-items: stretch; }
+  .au-card-h .seg { display: flex; } .au-card-h .seg button { flex: 1; }
+  .au-tr-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  .au-tr-bar select { width: 100%; min-width: 0; }
+  .au-tr-bar #au-tr-go { grid-column: 1 / -1; justify-content: center; }
+  .au-tr-bar .btn { justify-content: center; }
+  .au-tab-acts { width: 100%; }
+  .au-tab-acts .seg { flex: 1 1 100%; display: flex; } .au-tab-acts .seg button { flex: 1; }
+  .au-sec-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .au-sec-pills .chip { flex: none; }
+  .au-save .btn-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .au-save .btn-row .btn.primary { grid-column: 1 / -1; }
+  .au-save .btn-row .btn { justify-content: center; }
+}
+.au-opt .seg button, .au-card-h .seg button, .au-tab-acts .seg button { min-height: 40px; }
+.au-fname { font-weight: 600; overflow-wrap: anywhere; }
+.au-fname:empty { display: none; }
+/* przed wyborem pliku: duże pole upuszczania, bez pustego dołu ekranu */
+/* po analizie: karta wyboru zwija się do jednego rzędu */
+.audio-view.has-res .au-note { display: none; }
+.audio-view.has-res .au-pick .btn.big { min-height: 44px; font-size: 15px; }
+@media (max-width: 600px) {
+  .audio-view.has-res .au-opts { display: none; }
+  .audio-view.has-res .au-upload { flex-direction: row; align-items: center; }
+  .audio-view.has-res .au-pick { flex-wrap: nowrap; width: 100%; }
+  .audio-view.has-res .au-pick .btn.big { width: auto; flex: none; }
+}
+
+/* scena: widok „Tekst” */
+.lyr-ctrls .ic { width: 1em; height: 1em; flex: none; }
+.lyr-ctrls .btn, .lyr-ctrls .seg button { min-height: 40px; }
+.lyr-sec-name { text-transform: none; letter-spacing: 0; font-size: .95em; }
+.lyr-ch, .lyr-chbox b { font-family: inherit; }
+.lyr-head h2 { font-size: clamp(20px, 2.4vw, 28px); }
+@media (max-width: 700px) {
+  .lyr-ctrls [data-lcol] { display: none; }
+  .lyr-ctrls .seg:has([data-lcol]) { display: none; }
+  .lyr-page { padding: 14px 12px; }
+}
+
+/* scena na telefonie: cztery widoki (Skala, Akordy, Razem, Tekst) mieszczą się w jednym rzędzie */
+@media (max-width: 430px) {
+  .stage .st-switch { gap: 3px; }
+  .stage .st-switch .seg { padding: 2px; }
+  .stage .st-switch .seg:first-child button { padding-left: 5px; padding-right: 5px; font-size: 13.5px; letter-spacing: -0.01em; }
+  .stage .st-switch .seg:not(:first-child) button, .stage .st-switch > .btn { padding-left: 6px; padding-right: 6px; min-width: 36px; }
+}
+@media (max-width: 380px) {
+  .stage .st-switch #st-backing { display: none; } /* podkład jest też w menu ☰ */
+  .stage .st-switch .seg:first-child button { padding-left: 3px; padding-right: 3px; font-size: 12.5px; }
+  .stage .st-switch .seg:not(:first-child) button, .stage .st-switch > .btn { padding-left: 4px; padding-right: 4px; min-width: 32px; }
+}
+
+/* ekran nagrania przed wyborem pliku: pole upuszczania wypełnia ekran */
+/* zapis pianina i małe klawiatury: czytelne na telefonie (przewijane w bok) */
+.au-cbox .pc-finger { display: none; }
+/* szerokość zapisu ustawia audioView (czytelna skala, przewijanie w bok) */
+
+/* runda 27: poprawki po krytykach */
+/* powiadomienie nie zasłania paska nawigacji ani przycisków: telefon nad paskiem, tablet i komputer w prawym dolnym rogu */
+@media (max-width: 760px) { #toast { bottom: calc(84px + var(--safe-b, 0px)); } }
+@media (min-width: 761px) { #toast { left: auto; right: 24px; transform: none; bottom: calc(24px + var(--safe-b, 0px)); max-width: 420px; } }
+.audio-view:not(.has-res) .au-upload { justify-content: flex-start; }
+.au-gets { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 1000px) { .au-gets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.au-gets li { min-height: 76px; justify-content: center; }
+.au-gets li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 8px; background: var(--bg3); }
+.au-gets b { font-size: 15px; }
+.au-gets span { font-size: 13px; color: var(--fg2); }
+.audio-view.has-res .au-gets, .audio-view.has-res .au-drop-hint { display: none; }
+.au-drop-hint { margin: 0; font-size: 13px; color: var(--fg2); }
+@media (hover: none) { .au-drop-hint { display: none; } }
+.au-player { color-scheme: dark; }
+:root[data-theme=light] .au-player { color-scheme: light; }
+/* tabulatura przewijana w bok: wygaszona prawa krawędź mówi, że jest ciąg dalszy */
+@media (max-width: 700px) {
+  .au-tab-scroll { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .au-tab-acts .seg { box-sizing: border-box; width: 100%; }
+  .au-tab-acts .seg button { white-space: nowrap; }
+  .au-save .btn-row #au-save-edit { grid-column: 1 / -1; }
+}
+.au-tab-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* widok Tekst: akordy taktów to cele dotykowe */
+.lyr-bc { min-height: 40px; min-width: 40px; font-size: 15px; }
+.au-lyr-sh code { font-size: 13px; }
+.au-sec-pills .chip, .au-tab-acts .btn { min-height: 40px; }
+/* start: cztery przyciski (Utwory, Dodaj utwór, Z nagrania, Jam) bez osieroconego ostatniego */
+@media (min-width: 601px) { .hero2-cta { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .hero2-cta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .hero2-cta .btn.primary { grid-column: 1 / -1; }
+  .hero2-cta .btn:not(.primary) { padding-inline: 4px; font-size: 15px; }
+}
+.au-mel-h { margin: 10px 0 4px; font: 600 14px/1.2 var(--font); color: var(--fg2); }
+/* telefon: krótkie powiadomienie w jednej linii, nie blokuje dotyku */
+@media (max-width: 760px) {
+  #toast { padding: 8px 12px; font-size: 14px; max-width: calc(100vw - 32px); gap: 8px; }
+  #toast > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #toast:not(:has(button)) { pointer-events: none; opacity: .94; }
+}
+@media (min-width: 761px) { #toast { bottom: calc(84px + var(--safe-b, 0px)); } body:has(.stage) #toast { bottom: calc(24px + var(--safe-b, 0px)); } }
+/* telefon: powiadomienie u góry, pod paskiem aplikacji – dolne przyciski i nawigacja zostają odkryte */
+@media (max-width: 760px) { #toast { top: calc(64px + env(safe-area-inset-top, 0px)); bottom: auto; } }
+/* akordy w taktach sekcji, niepewne ze znakiem zapytania */
+.au-bars { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.au-bar { display: inline-flex; gap: 2px; padding: 0 6px; border-left: 1px solid var(--line); }
+.au-bar:last-child { border-right: 1px solid var(--line); }
+.au-ch { font: 600 13px/1.6 var(--font); color: var(--fg2); padding: 0 2px; }
+.au-ch.unsure { color: var(--accent); background: transparent; border: 1px dashed currentColor; border-radius: 6px; padding: 0 6px; min-height: 28px; cursor: pointer; }
+@media (pointer: coarse) { .au-ch.unsure { min-height: 36px; padding: 0 9px; } }
+.au-unsure-note { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; color: var(--fg2); font-size: 14px; }
+.au-unsure-note .au-ch.unsure { cursor: default; }
+.au-chpick { position: absolute; z-index: 60; background: var(--bg2, #232323); border: 1px solid var(--line); border-radius: 10px; padding: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.au-chpick small { display: block; color: var(--fg2); margin: 0 2px 6px; font-size: 13px; }
+.au-chpick div { display: flex; gap: 6px; }
+.au-chpick button { min-width: 52px; min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 600 15px var(--font); }
+.au-chpick button.on { border-color: var(--accent); }
+.au-lyr-sh .au-bars { flex: 1 1 100%; justify-content: flex-start; margin-top: 2px; }
+.au-chpick { display: flex; align-items: center; gap: 10px; }
+.au-chpick small { margin: 0; }
+.au-tr-sep { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.au-tr-sep input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.au-paste { margin: 0 0 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.au-paste-h { display: block; font-weight: 600; margin: 0 0 8px; }
+.au-paste textarea { width: 100%; box-sizing: border-box; min-height: 160px; font: 15px/1.5 var(--font); }
+.au-paste-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.au-paste-row .muted { flex: 1 1 260px; }
+.au-prog-act { display: flex; justify-content: flex-end; margin-top: 8px; }

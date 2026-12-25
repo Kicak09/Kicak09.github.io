@@ -1,0 +1,75 @@
+/* r17: poprawki – scena */
+
+/* 1. Pasek narzędzi sceny na telefonie: mieści się zawsze, bez dziury przed metronomem.
+   Przyciski widoków rosną i zabierają resztę szerokości, ikony mają stałe 34–36 px. */
+@media (max-width: 600px) {
+  .stage .st-switch { gap: 6px; }
+  .stage .st-tools { gap: 6px; margin-left: 0; }
+  .stage #st-view { flex: 1 1 auto; display: flex; }
+  .stage #st-view button { flex: 1 1 auto; }
+  .stage #st-inst button, .stage .st-tools .btn { min-width: 36px; padding-left: 0; padding-right: 0; justify-content: center; }
+}
+@media (max-width: 380px) {
+  .stage .st-switch, .stage .st-tools { gap: 4px; }
+  .stage #st-inst button, .stage .st-tools .btn { min-width: 34px; }
+  .stage #st-view button { padding-left: 6px; padding-right: 6px; }
+}
+
+/* 2. Poziome listy: wyraźne wygaszenie prawej krawędzi, gdy jest coś dalej (klasa more-r z app.js / stage.js) */
+.stage .st-tabs.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 96px), rgb(0 0 0 / .15) calc(100% - 12px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 96px), rgb(0 0 0 / .15) calc(100% - 12px), transparent); }
+.stage .st-tabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 96px), rgb(0 0 0 / .15) calc(100% - 12px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 96px), rgb(0 0 0 / .15) calc(100% - 12px), transparent); }
+/* „dalej”: takty wygaszone tylko wtedy, gdy naprawdę się nie mieszczą */
+.stage .sh-nbars { -webkit-mask-image: none; mask-image: none; }
+.stage .sh-nbars.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); }
+/* szeroki ekran: wszystkie zakładki sekcji widoczne – rozciągnięte na całą szerokość, w razie potrzeby w dwóch rzędach */
+@media (min-width: 1400px) {
+  .stage .st-tabs.grid { display: grid; grid-template-columns: repeat(var(--tab-cols, 8), minmax(0, 1fr)); row-gap: 2px; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
+  .stage .st-tabs.grid button { min-width: 0; justify-content: center; }
+}
+
+/* 3. Legenda gitary na telefonie: dwa równe rzędy (3 + 3/4) zamiast samotnej „pozycji” w drugiej linii */
+@media (max-width: 760px) {
+  .stage .rz:not(:has(.pk-mini-legend)) .rz-legend { display: grid; grid-template-columns: repeat(var(--lg-cols, 4), auto); justify-content: space-between; gap: 6px 10px; }
+}
+
+/* 5. Kropka „ląduj” na czarnym klawiszu nie wychodzi poza klawisz */
+.piano .fb-dot.bk.target circle { transform: scale(1.15); }
+
+/* 7. Markery progów: małe jasne romby – nie mylą się z kropkami skali */
+.fretboard .fb-inlay { fill: var(--inlay); opacity: .75; }
+
+/* 9. Duży monitor: diagram w taśmie akordów z nazwą nad nim (a nie mała nazwa z boku i pusta kolumna) */
+@media (min-width: 1600px) {
+  @container (min-width: 220px) {
+    .rz-in:has(> svg) { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; justify-content: center; align-items: baseline; }
+    .rz-in:has(> svg) > b { grid-column: 1; grid-row: 1; align-self: baseline; text-align: right; font-size: 28px; }
+    .rz-in:has(> svg) > small { grid-column: 2; grid-row: 1; align-self: baseline; text-align: left; font-size: 16px; }
+    .rz-in:has(> svg) > svg { grid-column: 1 / 3; grid-row: 2; justify-self: center; height: calc(var(--rzh) + 30px + var(--rz-extra, 0px)) !important; }
+  }
+}
+
+/* 8. Niski ekran (laptop): mniejsze diagramy w taśmie – gryf i pasek taktów z „dalej” mieszczą się przed startem */
+@media (min-width: 900px) and (max-height: 820px) {
+  .stage .rz-strip { --rzh: clamp(56px, 9vh, 80px); padding-top: 4px; padding-bottom: 4px; }
+  @container (min-width: 220px) {
+    .rz-in:has(> svg) > svg { height: calc(var(--rzh) + 16px + var(--rz-extra, 0px)) !important; }
+  }
+}
+
+/* telefon: podpisy klawiszy lewej ręki i „C2” czytelne mimo małej skali */
+@media (max-width: 600px) { .pk-hands.rows .pk-held-lbl, .pk-hands.rows .pk-c { font-size: 14px; } }
+/* „×” (struna wytłumiona) w małych diagramach taśmy */
+.rz-strip .cb-mute { font-size: 32px; }
+@media (min-width: 1400px) {
+  .stage .st-tabs.fill button { flex: 1 1 auto; justify-content: center; }
+}
+
+/* 10. Szeroka komórka (duży monitor): nazwa i „ląduj” z lewej, diagram na całą wysokość taśmy */
+@media (min-width: 1600px) and (min-height: 900px) {
+  @container (min-width: 340px) {
+    .rz-in:has(> svg) { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 18px; row-gap: 6px; justify-content: center; align-items: center; }
+    .rz-in:has(> svg) > b { grid-column: 1; grid-row: 1; align-self: end; text-align: right; font-size: 34px; }
+    .rz-in:has(> svg) > small { grid-column: 1; grid-row: 2; align-self: start; text-align: right; font-size: 19px; }
+    .rz-in:has(> svg) > svg { grid-column: 2; grid-row: 1 / 3; height: calc(var(--rzh) + 64px + var(--rz-extra, 0px)) !important; width: auto !important; }
+  }
+}

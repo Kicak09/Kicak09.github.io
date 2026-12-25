@@ -1,0 +1,69 @@
+/* r17: poprawki – edytor */
+
+/* ── nagłówek od 1000 px: przełącznik trybu (i karta lekcji) w jednym wierszu ── */
+.parts.ed.ed-hd .pt-head { flex-wrap: nowrap; align-items: center; }
+.parts.ed.ed-hd .pt-head .ed-top.in-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; border: 0; flex-wrap: nowrap; }
+.parts.ed.ed-hd .pt-head .ed-top.in-head .seg { display: inline-flex; width: auto; }
+.parts.ed.ed-hd .pt-head .ls-bar { flex: 1 1 0; min-width: 0; margin: 0; padding: 8px 14px; }
+.parts.ed.ed-hd .pt-head .ls-hd strong { overflow: hidden; text-overflow: ellipsis; }
+
+/* edytor i lekcja na tablecie i laptopie poziomo: bez górnego paska aplikacji – miejsce dla gryfu i klawiatur */
+@media (orientation: landscape) and (max-height: 1050px) {
+  body:has(.parts.ed) .topbar { display: none; }
+}
+
+/* ── telefon pionowo: legenda i „Pozycja | Cały gryf” w jednym rzędzie ── */
+@media (max-width: 699px) {
+  .parts.ed .ed-leg { flex-wrap: nowrap; align-items: center; }
+  .parts.ed .ed-leg .cr-legend { flex: 1 1 auto; min-width: 0; gap: 4px 10px; }
+  .parts.ed .ed-leg .seg { flex: none; }
+}
+
+/* ── gryf: znaczniki progów widoczne na drewnie ── */
+.ed-neck-svg .ed-inl { fill: var(--string); opacity: .38; }
+
+/* ── pusta partia pianina: czytelny podpis ── */
+.pr-roll .pb-empty { fill: var(--fg); opacity: .88; }
+
+/* ── dolny pasek: grupy przycisków, równe kolumny, czytelne „Cofnij” wyłączone ── */
+.parts.ed .ed-simple button:disabled { opacity: 1 !important; color: color-mix(in srgb, var(--fg2) 75%, var(--s2, var(--bg3))); cursor: default; }
+.parts.ed .ed-simple button { border-radius: 0; }
+.parts.ed .ed-simple > button + button:not(.ed-fill) { border-left: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); }
+@media (min-width: 700px) {
+  .parts.ed.simple .ed-simple { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 10px minmax(0, 1fr) minmax(0, 1fr) 10px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: row; column-gap: 0; }
+  .parts.ed.simple .ed-simple .ed-dur { display: contents; }
+  .parts.ed.simple .ed-simple > *, .parts.ed.simple .ed-simple .ed-dur > * { grid-row: 1; }
+  .parts.ed.simple .ed-simple .ed-dur button { background: var(--s2, var(--bg3)); }
+  .parts.ed.simple .ed-dur [data-p="short"] { grid-column: 1; border-radius: var(--r-sm, 6px) 0 0 var(--r-sm, 6px); }
+  .parts.ed.simple .ed-dur .ed-val { grid-column: 2; align-self: stretch; height: auto; width: auto; min-width: 0; padding: 0; border: 0; background: var(--s2, var(--bg3)); color: var(--fg2); }
+  .parts.ed.simple .ed-dur [data-p="long"] { grid-column: 3; border-radius: 0 var(--r-sm, 6px) var(--r-sm, 6px) 0; }
+  .parts.ed.simple .ed-simple > button:nth-of-type(1) { grid-column: 5; border-radius: var(--r-sm, 6px) 0 0 var(--r-sm, 6px); }
+  .parts.ed.simple .ed-simple > button:nth-of-type(2) { grid-column: 6; border-radius: 0 var(--r-sm, 6px) var(--r-sm, 6px) 0; }
+  .parts.ed.simple .ed-simple > button:nth-of-type(3) { grid-column: 8; border-radius: var(--r-sm, 6px) 0 0 var(--r-sm, 6px); border-left: 0; }
+  .parts.ed.simple .ed-simple > button:nth-of-type(4) { grid-column: 9; }
+  .parts.ed.simple .ed-simple > button:nth-of-type(5) { grid-column: 10; border-radius: 0 var(--r-sm, 6px) var(--r-sm, 6px) 0; }
+}
+@media (max-width: 699px) {
+  .parts.ed.simple .ed-simple { column-gap: 0; }
+  .parts.ed.simple .ed-simple .ed-dur { border-radius: var(--r-sm, 6px); }
+  .parts.ed.simple .ed-simple > button:nth-of-type(1) { margin-left: 6px; border-radius: var(--r-sm, 6px) 0 0 var(--r-sm, 6px); }
+  .parts.ed.simple .ed-simple > button:nth-of-type(2) { border-radius: 0 var(--r-sm, 6px) var(--r-sm, 6px) 0; }
+  .parts.ed.simple .ed-simple > button:nth-of-type(3) { border-left: 0; border-radius: var(--r-sm, 6px) 0 0 var(--r-sm, 6px); }
+  .parts.ed.simple .ed-simple > button:nth-of-type(4) { border-radius: 0 var(--r-sm, 6px) var(--r-sm, 6px) 0; }
+  .parts.ed.simple .ed-simple > .ed-fill { margin-left: 6px; border-radius: var(--r-sm, 6px); }
+}
+@media (max-width: 699px) {
+  .parts.ed .ed-leg .cr-legend { gap: 4px 8px; }
+  .parts.ed .ed-leg .seg button { padding: 2px 8px; }
+}
+/* telefon poziomo: zwarta tabulatura (jeden system) – nazwy strun nie nachodzą na siebie */
+@media (orientation: landscape) and (max-height: 500px) {
+  .parts.ed .ed-tab .ed-clef { font-size: 11px; }
+}
+.parts.ed.ed-hd .pt-head .ls-bar { padding: 6px 12px; row-gap: 2px; }
+.parts.ed.ed-hd .pt-head .ls-txt { font-size: 14px; line-height: 1.3; }
+/* lekcja: podświetlony przycisk w grupie – obwódka w środku, niczym nie przykryta */
+.parts.ed .ed-simple .ls-hl { position: relative; z-index: 1; outline-offset: -2px; }
+/* tabulatura edytora przewijana w bok: delikatne wygaszenie krawędzi, gdy jest coś dalej */
+#cr-tab.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+#cr-tab.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); }

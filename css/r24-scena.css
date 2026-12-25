@@ -1,0 +1,27 @@
+/* r24: poprawki – scena */
+
+/* 1. Jedno lądowanie naraz: pozostałe miejsca tego samego dźwięku tylko cienką czerwoną obwódką */
+.fb-dot.target-alt circle { stroke: var(--target, #ff6b5c); stroke-width: 2; stroke-dasharray: none; }
+.fretboard .fb-dot.loose.target-alt circle { fill: var(--wood, #2b2219) !important; stroke: var(--target, #ff6b5c); stroke-width: 2; }
+.piano .fb-dot.target-alt circle { stroke: var(--target, #ff6b5c) !important; stroke-width: 2; }
+
+/* 2. Taśma akordów: bieżący diagram wyraźny, pozostałe przygaszone – przed grą i w trakcie tak samo */
+.stage .rz-strip:not(.names) .rz-ch:not(.now) svg { opacity: .5; }
+.stage .rz-strip:not(.names) .rz-ch.now svg { opacity: 1; }
+
+/* 3. Pianino: lewa ręka tym samym kolorem na białych i czarnych klawiszach, podpisy ciemne i pełne */
+.stage .pk-white.pk-lh, .stage .pk-black.pk-lh { fill: var(--root); }
+.stage .pk-held-lbl { fill: #14110c; opacity: 1; }
+.stage .pk-finger { fill: #14110c; }
+
+/* 4. Pasek sekcji: strzałka „›” (dotknij – przewija) – widać, że dalej są kolejne sekcje */
+.stage .st-tabmore { flex: none; min-width: 40px; min-height: 40px; padding: 0 10px; font-size: 22px; line-height: 1; font-weight: 600; }
+.stage .st-tabmore { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+.stage .st-tabmore[hidden] { display: none; }
+
+/* 5. Klawiatura sceny: klamra „lewa ręka” obok „prawa ręka” – w kolorze lewej ręki */
+.stage .pk-brace.lh { stroke: var(--root); }
+.stage .pk-brace-lbl.lh { fill: var(--root); }
+
+/* telefon: „×” nad struną w diagramach taśmy czytelne (min. 11 px) */
+.stage .rz-strip .cb-mute { font-size: 36px; }

@@ -1,0 +1,11 @@
+js/chordNetWeights.js – wagi sieci do rozpoznawania akordów (eksport: tools/export-chordnet.py)
+
+Pochodzą z biblioteki madmom (https://github.com/CPJKU/madmom), model „chords/2016”:
+F. Korzeniowski, G. Widmer, „A Fully Convolutional Deep Auditory Model for Musical Chord Recognition”,
+IEEE MLSP 2016. Autorzy modeli: Department of Computational Perception, Johannes Kepler University Linz.
+
+Licencja: Creative Commons Uznanie autorstwa – Użycie niekomercyjne – Na tych samych warunkach 4.0
+(CC BY-NC-SA 4.0), https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Zmiany: wagi przekonwertowane do formatu float16 i połączone z normalizacją (batch norm) – ten plik
+udostępniany jest na tej samej licencji. Model wolno używać wyłącznie niekomercyjnie.
